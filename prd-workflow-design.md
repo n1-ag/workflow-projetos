@@ -233,7 +233,9 @@ Pesquisar:
 
 ## Objetivo
 
-Realizar benchmark completo dos concorrentes.
+Realizar benchmark completo dos concorrentes, **com evidência visual**: prints capturados pelo
+próprio agente (Playwright/Chromium, desktop 1440px + mobile 390px) para cada página analisada.
+Sem print, a afirmação não entra no relatório.
 
 ## Entrada
 

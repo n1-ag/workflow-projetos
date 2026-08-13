@@ -8,6 +8,10 @@
 *.docx.pdf
 *-respondido.docx.md
 
+# Dependências (Playwright, quando instalado localmente para a captura de prints)
+node_modules/
+package-lock.json
+
 # Sistema
 .DS_Store
 Thumbs.db

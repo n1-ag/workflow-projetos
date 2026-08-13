@@ -29,6 +29,9 @@ cd clientes/NovoCliente/
 # 2. Crie o briefing a partir do modelo e preencha com as respostas do cliente
 cp briefing/briefing.exemplo.md briefing/briefing.md
 # edite briefing/briefing.md
+
+# 3. Uma vez por máquina: o navegador que tira os prints do benchmark
+npx playwright install chromium
 ```
 
 Abra o Claude Code nessa pasta. Pronto para rodar.
@@ -72,7 +75,7 @@ para rodar passo a passo.
 |---|---|---|---|
 | `/ux-briefing` | 01 Análise do Briefing | briefing-analyzer | `discovery/01-briefing.md` |
 | `/ux-research` | 02 Research de Mercado | market-research | `discovery/02-research.md` |
-| `/ux-benchmark` | 03 Benchmark | benchmark-analyst | `discovery/03-benchmark.md` |
+| `/ux-benchmark` | 03 Benchmark (com prints) | benchmark-analyst | `discovery/03-benchmark.md` + `portal/assets/benchmark/` |
 | `/ux-heuristics` | 04 Avaliação Heurística | heuristic-reviewer | `discovery/04-heuristicas.md` |
 | `/ux-personas` | 05 Proto-Personas | persona-builder | `discovery/05-personas.md` |
 | `/ux-architecture` | 06 Arquitetura da Informação | information-architect | `discovery/06-arquitetura.md` |
@@ -92,6 +95,47 @@ comando rodar antes.
 
 ---
 
+## 4b. Os prints do benchmark (Fase 03)
+
+A Fase 03 não descreve os concorrentes de memória: ela **abre cada página num Chromium real e
+fotografa**. É o que dá ao relatório o formato "print + análise dobra a dobra" que o cliente valida.
+
+**Como funciona.** O agente `benchmark-analyst` monta a lista de alvos em
+`discovery/.alvos-benchmark.json`, roda o capturador, **olha cada imagem** e só então escreve o
+documento. As imagens vão para `portal/assets/benchmark/<concorrente>/` e um relatório da captura
+fica em `discovery/.prints-benchmark.json`.
+
+| Item | Padrão |
+|---|---|
+| Viewports | desktop **1440×900** e mobile **390×844** |
+| Por página | página inteira (desktop + mobile) + a **1ª dobra** isolada no desktop |
+| Formato | JPEG qualidade 78 (o portal vai para VPS — PNG pesaria 5–10× mais) |
+| Nome do arquivo | `<pagina>-<viewport>-<completo\|dobraN>.jpg` |
+
+**Rodando na mão** (útil para recapturar depois de um site mudar):
+
+```bash
+node scripts/capturar-prints.mjs --alvos discovery/.alvos-benchmark.json
+node scripts/capturar-prints.mjs --alvos discovery/.alvos-benchmark.json --dobras 3   # mais dobras
+node scripts/capturar-prints.mjs --alvos discovery/.alvos-benchmark.json --filtro insider  # 1 site
+```
+
+O script trata sozinho banner de cookie/LGPD, lazy-load (rola a página inteira antes de fotografar)
+e animações (congela para o print não sair borrado).
+
+**Quando o site não deixa capturar.** Sites com WAF (Cloudflare/Akamai) devolvem *Access Denied*.
+Isso **não é falha** — o script marca `bloqueado`, guarda o print da barreira e o agente registra
+como **achado de mercado**, exatamente como faria um analista humano. O mesmo vale para URL que
+responde 404: o documento declara que a URL testada deu erro e o que o print realmente mostra.
+
+> **Regra que não se negocia:** sem print, a afirmação não entra no relatório. Se você ler uma
+> descrição de dobra sem imagem correspondente, peça a correção — é invenção.
+
+**No portal**, cada print vira uma figura com moldura rolável (a página inteira é comprida), legenda
+com a URL e o viewport, e **clique para abrir em tamanho real** (lightbox).
+
+---
+
 ## 5. Como ler o que foi gerado
 
 ```
@@ -103,6 +147,7 @@ portal/                  # o entregável do cliente
   <secao>/index.html     # uma página por fase
   wireframes/*.html      # wireframes monocromáticos navegáveis
   assets/                # css/js do portal (autocontido)
+    benchmark/           # prints capturados na Fase 03, por concorrente
 ```
 
 Para revisar localmente, abra `portal/index.html` no navegador (ou sirva a pasta:
@@ -157,6 +202,7 @@ você conferir na revisão:
 | Mudar o que uma fase entrega | o contrato em `specs/contracts/0N-*.contract.md` |
 | Mudar como um agente trabalha | `.claude/agents/<agente>.md` |
 | Mudar a aparência do portal | `templates/portal/assets/portal.css` |
+| Mudar viewports/qualidade dos prints | `scripts/capturar-prints.mjs` (ou as flags do script) |
 | Mudar a base dos wireframes | `templates/portal/assets/wireframe.css` |
 | Adicionar/remover uma fase | novo agente + novo contrato + ajustar `/ux-discovery` |
 | Ajustar permissões do time | `.claude/settings.json` |
@@ -175,3 +221,8 @@ todos os projetos futuros — essa é a ideia do spec-driven.
 | Links quebrados no portal | edição manual desalinhou | rode `/ux-portal` (o publisher recheca os links) |
 | Fase marcada "desatualizada" | uma dependência foi refeita | reprocesse as fases seguintes (`/ux-discovery --from NN`) |
 | Research/Benchmark sem fontes | falta de acesso à web | verifique WebSearch/WebFetch; sem web, marque `[inferência]` |
+| "Playwright não encontrado" | navegador não instalado | `npm i -D playwright && npx playwright install chromium` |
+| Benchmark sem prints | captura falhou e o agente seguiu | rode `/ux-benchmark` de novo; sem print, a análise não é válida |
+| Concorrente com *Access Denied* | WAF bloqueia robôs | é esperado: vira achado de mercado, com o print da barreira |
+| Prints não aparecem no portal | portal gerado antes da captura | rode `/ux-portal` |
+| Portal muito pesado | muitas páginas × prints | reduza `--dobras` ou o nº de páginas por concorrente |

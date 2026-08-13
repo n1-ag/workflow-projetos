@@ -15,7 +15,9 @@
       "Bash(ls:*)",
       "Bash(find:*)",
       "Bash(grep:*)",
-      "Bash(cat:*)"
+      "Bash(cat:*)",
+      "Bash(node scripts/capturar-prints.mjs:*)",
+      "Bash(npx playwright install:*)"
     ],
     "deny": [
       "Bash(rm:*)"

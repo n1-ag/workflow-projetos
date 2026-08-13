@@ -17,9 +17,12 @@ discovery/                  # OUTPUT interno estruturado (consumido pelos agente
   07b-mapa-origem.md        # Agente homepage-planner (complemento: origem das seções da Home)
   08-wireframes.md          # Agente wireframe-generator (spec dos wireframes)
   manifest.json             # ESTADO do workflow (ver manifest.contract.md)
+  .alvos-benchmark.json     # INPUT da captura de prints (escrito pelo benchmark-analyst)
+  .prints-benchmark.json    # relatório da captura (escrito por scripts/capturar-prints.mjs)
 portal/                     # OUTPUT cliente (deployável em VPS)
   index.html                # Portal Publisher
   assets/                   # copiado de templates/portal/assets
+    benchmark/<concorrente>/  # prints da Fase 03 (NUNCA apagar ao recopiar os assets)
   briefing/ research/ benchmark/ heuristicas/ personas/ arquitetura/ home/
                             #   cada um com index.html (Documentation Builder)
   mapa-home/index.html      # Documentation Builder (complemento de 07b-mapa-origem.md)
@@ -36,6 +39,23 @@ vigente:
 | Artefato discovery | Fase-mãe | Slug do portal | Agente | O que é |
 |--------------------|:--------:|----------------|--------|---------|
 | `07b-mapa-origem.md` | 07 | `mapa-home` | homepage-planner | Mapa de origem (Benchmark / Indicação nossa / Briefing) de cada seção da Home. |
+
+## Ferramentas do repositório (versionadas)
+
+```
+scripts/capturar-prints.mjs   # captura os prints do benchmark (Playwright + Chromium)
+templates/portal/             # template + assets do portal (fonte da aparência)
+specs/                        # steering + contratos (fonte da verdade do comportamento)
+```
+
+## Prints do benchmark
+
+- Arquivo: `portal/assets/benchmark/<slug-concorrente>/<slug-pagina>-<viewport>-<tipo>.jpg`
+  (`<viewport>` = `desktop|mobile`; `<tipo>` = `completo|dobra1|dobra2…`).
+- No Markdown de `discovery/`, referencie a partir da **raiz do repositório**
+  (`portal/assets/benchmark/…`); o `documentation-builder` reescreve `portal/` → `../` ao gerar a
+  página do portal.
+- O `<slug-concorrente>` definido aqui é o mesmo nome usado nas fases seguintes (princípio 8).
 
 ## Regras de nomes
 

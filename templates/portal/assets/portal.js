@@ -87,9 +87,49 @@
     links.forEach(function (h) { obs.observe(h); });
   }
 
+  /* ---------- Lightbox dos prints (.shot__frame img) ---------- */
+  function setupLightbox() {
+    var imgs = document.querySelectorAll(".shot__frame img");
+    if (!imgs.length) return;
+
+    var box = document.createElement("div");
+    box.className = "lightbox";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button class="lightbox__close" aria-label="Fechar">×</button>';
+    document.body.appendChild(box);
+    var alvo = null;
+
+    function abrir(src, alt) {
+      if (!alvo) { alvo = document.createElement("img"); box.appendChild(alvo); }
+      alvo.src = src;
+      alvo.alt = alt || "";
+      box.classList.add("is-open");
+      box.scrollTop = 0;
+    }
+    function fechar() { box.classList.remove("is-open"); if (alvo) alvo.removeAttribute("src"); }
+
+    imgs.forEach(function (im) {
+      im.addEventListener("click", function () { abrir(im.currentSrc || im.src, im.alt); });
+      // o degradê só faz sentido quando o print realmente rola dentro do frame
+      var frame = im.closest(".shot__frame");
+      var fade = frame && frame.querySelector(".shot__fade");
+      if (fade) {
+        var ajustar = function () {
+          fade.style.display = frame.scrollHeight > frame.clientHeight + 8 ? "" : "none";
+        };
+        if (im.complete) ajustar(); else im.addEventListener("load", ajustar);
+        window.addEventListener("resize", ajustar);
+      }
+    });
+    box.addEventListener("click", function (e) { if (e.target !== alvo) fechar(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechar(); });
+  }
+
   /* ---------- init ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     buildTOC();
+    setupLightbox();
     var t = document.getElementById("theme-toggle");
     if (t) { t.addEventListener("click", toggleTheme); t.textContent = root.getAttribute("data-theme") === "dark" ? "☀" : "☾"; }
     var m = document.getElementById("menu-toggle");

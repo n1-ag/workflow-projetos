@@ -191,6 +191,89 @@ details.accordion[open] > summary::before { content: "▾"; }
 .flow__step { background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); padding: 8px 14px; font-size: 13.5px; font-weight: 600; }
 .flow__arrow { color: var(--text-muted); }
 
+/* ---------- Evidência visual (prints do benchmark) ---------- */
+/* Prints são LONGOS (página inteira). O frame limita a altura e rola por dentro;
+   clicar abre em tamanho real no lightbox. */
+.shots { display: grid; gap: 16px; margin: 18px 0; }
+.shots--2 { grid-template-columns: 1fr 1fr; }
+.shots--dm { grid-template-columns: 2.2fr 1fr; }  /* desktop + mobile lado a lado */
+
+.shot {
+  margin: 0; border: 1px solid var(--border); border-radius: var(--radius);
+  background: var(--surface); overflow: hidden; box-shadow: var(--shadow);
+}
+.shot__frame {
+  position: relative; max-height: 540px; overflow: hidden auto;
+  background: var(--bg-inset); scrollbar-width: thin;
+}
+.shot__frame img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.shot__fade {
+  display: block; position: sticky; bottom: 0; height: 56px; margin-top: -56px;
+  pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg-inset));
+}
+.shot__cap {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  justify-content: space-between; padding: 10px 14px; border-top: 1px solid var(--border);
+  font-size: 12.5px; color: var(--text-muted);
+}
+.shot__cap a { word-break: break-all; }
+.shot__vp {
+  font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--border-strong); color: var(--text-soft); white-space: nowrap;
+}
+.shot--vazio .shot__frame {
+  display: flex; align-items: center; justify-content: center; min-height: 180px;
+  padding: 24px; text-align: center; color: var(--text-muted); font-size: 14px;
+}
+
+/* Lightbox (print em tamanho real) */
+.lightbox {
+  position: fixed; inset: 0; z-index: 100; display: none;
+  background: rgba(0,0,0,.88); overflow: auto; padding: 32px 16px;
+}
+.lightbox.is-open { display: block; }
+.lightbox img { display: block; margin: 0 auto; max-width: min(1440px, 100%); height: auto; border-radius: 6px; }
+.lightbox__close {
+  position: fixed; top: 16px; right: 20px; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.35); background: rgba(0,0,0,.5); color: #fff;
+  font-size: 20px; cursor: pointer; line-height: 1;
+}
+
+/* Ficha da dobra (Objetivo / Conteúdo / CTA / Componentes / Tipo de bloco) */
+.spec {
+  display: grid; grid-template-columns: 152px 1fr; margin: 12px 0;
+  border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.spec dt {
+  padding: 9px 14px; font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+  font-weight: 700; color: var(--text-muted); background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.spec dd {
+  margin: 0; padding: 9px 14px; font-size: 14.5px; color: var(--text-soft);
+  border-bottom: 1px solid var(--border);
+}
+.spec dt:last-of-type, .spec dd:last-of-type { border-bottom: 0; }
+
+/* Veredito em 3 colunas (positivos / atenção / oportunidade) */
+.verdict { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 16px 0; }
+.verdict__col {
+  border: 1px solid var(--border); border-top-width: 3px; border-radius: var(--radius);
+  padding: 14px 16px; background: var(--surface);
+}
+.verdict__col h4 { margin-top: 0; }
+.verdict--pos { border-top-color: var(--ok); }
+.verdict--pos h4 { color: var(--ok); }
+.verdict--neg { border-top-color: var(--warn); }
+.verdict--neg h4 { color: var(--warn); }
+.verdict--opp { border-top-color: var(--info); }
+.verdict--opp h4 { color: var(--info); }
+
+/* Recomendações da síntese de padrões */
+.badge--adotar { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, var(--border)); }
+.badge--melhorar { color: var(--info); border-color: color-mix(in srgb, var(--info) 45%, var(--border)); }
+.badge--evitar { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, var(--border)); }
+
 /* ---------- Nav entre páginas ---------- */
 .pager { display: flex; justify-content: space-between; gap: 14px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border); }
 .pager a { flex: 1; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; background: var(--surface); }
@@ -229,6 +312,10 @@ details.accordion[open] > summary::before { content: "▾"; }
   .page { padding: 0 18px; } .topbar { padding: 12px 18px; }
   .doc-title { font-size: 27px; } .hero h1 { font-size: 30px; }
   .grid--2, .grid--3, .grid--4, .compare { grid-template-columns: 1fr; }
+  .shots--2, .shots--dm, .verdict { grid-template-columns: 1fr; }
+  .shot__frame { max-height: 400px; }
+  .spec { grid-template-columns: 1fr; }
+  .spec dt { padding-bottom: 2px; border-bottom: 0; }
   .scrim { position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 40; display: none; }
   .scrim.is-open { display: block; }
 }

@@ -23,5 +23,6 @@ um panorama com tendências, padrões, boas práticas, oportunidades e insights 
 ## Regras
 - Use WebSearch/WebFetch. **Time-box:** priorize qualidade sobre exaustão.
 - Toda tendência/dado tem `fonte: <URL>`. Sem fonte, marque **[inferência]**.
-- Não avaliar concorrentes página a página (fase 03). Não repetir o que já está no briefing.
+- Não avaliar concorrentes página a página (fase 03) — inclusive a captura de prints é da fase 03.
+  Aqui a evidência é textual, com URL da fonte. Não repetir o que já está no briefing.
 - Conecte cada insight a um objetivo de negócio da fase 01.

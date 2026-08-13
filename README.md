@@ -15,8 +15,9 @@ tornam o fluxo replicável em qualquer projeto novo.
 ```
 1. Clone esta pasta para o diretório do cliente.
 2. cp briefing/briefing.exemplo.md briefing/briefing.md   # preencha com o briefing real
-3. Abra o Claude Code na pasta e rode:  /ux-discovery
-4. Aprove cada fase no gate. Ao final, publique portal/ na VPS.
+3. npx playwright install chromium                        # 1x por máquina (prints do benchmark)
+4. Abra o Claude Code na pasta e rode:  /ux-discovery
+5. Aprove cada fase no gate. Ao final, publique portal/ na VPS.
 ```
 
 ## O que tem aqui
@@ -29,6 +30,7 @@ tornam o fluxo replicável em qualquer projeto novo.
 | `specs/steering/` | Contexto persistente: produto, princípios, estrutura |
 | `specs/contracts/` | Contrato de entrada/saída de cada fase (a interface determinística) |
 | `templates/portal/` | Template único do portal (CSS/JS/HTML, dark+light) + base de wireframe |
+| `scripts/` | `capturar-prints.mjs` — captura os prints do benchmark (Playwright + Chromium) |
 | `briefing/` | `briefing.exemplo.md` (modelo) → você cria `briefing.md` |
 | `README.md` / `GUIA.md` | Visão geral / manual de uso |
 
@@ -64,7 +66,7 @@ Digite no Claude Code (aberto na pasta do projeto). Detalhes e exemplos em [GUIA
 | `/ux-discovery` | **Orquestrador.** Roda o pipeline completo (fases 01→08 + portal), pausando para você aprovar cada fase. Aceita `--from NN`, `--to NN` e `--yes` (sem pausas). |
 | `/ux-briefing` | Fase 01 — Análise do Briefing → `discovery/01-briefing.md` (agente `briefing-analyzer`). |
 | `/ux-research` | Fase 02 — Research de Mercado (web) → `discovery/02-research.md` (`market-research`). |
-| `/ux-benchmark` | Fase 03 — Benchmark de concorrentes, página a página/dobra a dobra → `discovery/03-benchmark.md` (`benchmark-analyst`). |
+| `/ux-benchmark` | Fase 03 — Benchmark de concorrentes **com prints reais** (desktop 1440 + mobile 390), página a página/dobra a dobra → `discovery/03-benchmark.md` + `portal/assets/benchmark/` (`benchmark-analyst`). |
 | `/ux-heuristics` | Fase 04 — Avaliação Heurística (10 heurísticas de Nielsen) → `discovery/04-heuristicas.md` (`heuristic-reviewer`). |
 | `/ux-personas` | Fase 05 — Proto-Personas → `discovery/05-personas.md` (`persona-builder`). |
 | `/ux-architecture` | Fase 06 — Arquitetura da Informação (sitemap, navegação, páginas) → `discovery/06-arquitetura.md` (`information-architect`). |
