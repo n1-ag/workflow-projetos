@@ -1,0 +1,13 @@
+# Runtime gerado por projeto — NÃO faz parte do boilerplate.
+# Ao usar como boilerplate, estes são recriados a cada projeto.
+/discovery/
+/portal/
+/briefing/briefing.md
+
+# Entradas específicas do cliente (não versionar no boilerplate)
+*.docx.pdf
+*-respondido.docx.md
+
+# Sistema
+.DS_Store
+Thumbs.db

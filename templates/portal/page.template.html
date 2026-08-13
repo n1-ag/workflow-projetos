@@ -1,0 +1,76 @@
+<!--
+  TEMPLATE BASE do Portal — usado pelo agente `documentation-builder`.
+  Substitua os marcadores {{...}}. Caminhos de assets/nav são RELATIVOS à raiz do portal;
+  ajuste "../" conforme a profundidade da página (páginas de seção ficam em portal/<secao>/).
+
+  Marcadores:
+    {{LANG}}            pt-BR
+    {{TITLE}}           título da aba (ex.: "Benchmark · Nome do Cliente")
+    {{ASSET_BASE}}      caminho até assets/ (ex.: "../assets" numa página de seção; "assets" no index)
+    {{ROOT}}            caminho até a raiz do portal (ex.: ".." numa seção; "." no index)
+    {{PROJECT}} {{CLIENT}} {{DATE}} {{STATUS}} {{STAGE}}
+    {{SIDEBAR_NAV}}     <a class="nav-item ..."> gerados por etapa (marcar aria-current na atual)
+    {{BREADCRUMB}}      <a>…</a><span class="breadcrumb__sep">/</span>…
+    {{DOC_EYEBROW}}     ex.: "Fase 03"
+    {{DOC_TITLE}}       ex.: "Benchmark de Concorrentes"
+    {{DOC_META}}        <span>...</span> com projeto/cliente/versão/data
+    {{CONTENT}}         HTML do corpo (h2/h3 + componentes .card/.callout/table/etc.)
+    {{PAGER}}           bloco .pager com ← anterior / próxima →
+-->
+<!doctype html>
+<html lang="{{LANG}}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{TITLE}}</title>
+  <link rel="stylesheet" href="{{ASSET_BASE}}/portal.css">
+  <script defer src="{{ASSET_BASE}}/portal.js"></script>
+</head>
+<body>
+  <div class="scrim"></div>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar__brand">
+        <span class="sidebar__project">{{PROJECT}}</span>
+        <span class="sidebar__client">{{CLIENT}}</span>
+      </div>
+      <a class="nav-item" href="{{ROOT}}/index.html"><span class="nav-item__mark">⌂</span> Visão geral</a>
+      <div class="sidebar__group-label">Discovery</div>
+      {{SIDEBAR_NAV}}
+      <div class="sidebar__group-label">Próximas fases</div>
+      <span class="nav-item nav-item--todo"><span class="nav-item__mark">◻</span> Design</span>
+      <span class="nav-item nav-item--todo"><span class="nav-item__mark">◻</span> Protótipos</span>
+      <span class="nav-item nav-item--todo"><span class="nav-item__mark">◻</span> Assets</span>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="breadcrumb">
+          <button id="menu-toggle" class="icon-btn menu-toggle" aria-label="Menu">☰</button>
+          {{BREADCRUMB}}
+        </div>
+        <div class="topbar__actions">
+          <span class="chip">{{STAGE}}</span>
+          <span class="chip chip--status">{{STATUS}}</span>
+          <button id="theme-toggle" class="icon-btn" aria-label="Alternar tema">☾</button>
+        </div>
+      </div>
+
+      <div class="page">
+        <article class="content">
+          <header class="doc-header">
+            <div class="doc-eyebrow">{{DOC_EYEBROW}}</div>
+            <h1 class="doc-title">{{DOC_TITLE}}</h1>
+            <div class="doc-meta">{{DOC_META}}</div>
+          </header>
+
+          {{CONTENT}}
+
+          {{PAGER}}
+        </article>
+        <nav class="toc"></nav>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
